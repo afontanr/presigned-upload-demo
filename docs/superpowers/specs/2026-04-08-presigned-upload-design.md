@@ -7,6 +7,7 @@ Build a new project from scratch that allows users to upload files directly to S
 ## Scope
 
 In scope for MVP:
+
 - Backend in Rust with Axum.
 - Frontend in React + Vite + TypeScript.
 - Direct upload flow using presigned `PUT` URL.
@@ -15,6 +16,7 @@ In scope for MVP:
 - Basic UX for selecting and uploading one file with progress and clear status.
 
 Out of scope for MVP:
+
 - File download or preview UI.
 - Multi-file uploads.
 - Authentication/authorization.
@@ -107,6 +109,7 @@ Proposed key format:
 `uploads/YYYY/MM/{uuid}-{sanitized_filename}`
 
 Rules:
+
 - Use UUID to avoid collisions.
 - Sanitize filename (remove/replace unsafe characters).
 - Keep extension when possible.
@@ -115,6 +118,7 @@ Rules:
 ## Configuration
 
 Environment variables:
+
 - `S3_ENDPOINT` (example: `http://minio:9000`)
 - `S3_REGION` (example: `us-east-1`)
 - `S3_ACCESS_KEY`
@@ -140,10 +144,12 @@ All variables are documented in `.env.example`.
 ### Upload Failure Handling in Frontend
 
 Differentiate:
+
 - Presign request failures (API error).
 - Direct upload failures (`PUT` to MinIO/S3).
 
 UX behavior:
+
 - Show explicit error message by stage.
 - Offer retry action.
 - Reset flow cleanly for a new file selection.
@@ -151,6 +157,7 @@ UX behavior:
 ## Frontend UX (Simple and Polished)
 
 Single-page upload card with:
+
 - App title and short description.
 - Drag/select file input.
 - Primary action button: "Generate URL and Upload".
@@ -159,6 +166,7 @@ Single-page upload card with:
 - Error state with actionable message and retry.
 
 Design intent:
+
 - Minimal visual noise.
 - Clear status transitions.
 - Mobile-friendly but primarily desktop MVP.
@@ -199,10 +207,12 @@ The project should run with a single command from root:
 - `docker compose up --build`
 
 Optional local-dev split mode:
+
 - Run MinIO via Docker.
 - Run backend and frontend directly for faster iteration.
 
 `README.md` includes:
+
 - prerequisites
 - environment setup
 - start commands
